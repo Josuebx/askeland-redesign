@@ -1,0 +1,273 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Contact from '../components/Contact.astro';
+import { contact } from '../data/site.js';
+
+const headline = ['Godt', 'håndverk', 'i', 'fire', 'generasjoner.'];
+
+const gallery = [
+  { img: 'mur-benk', cap: 'Natursteinsmur med benk', cat: 'uteomrader stein', tag: 'Uteområde' },
+  { img: 'kant', cap: 'Kantstein og plantefelt', cat: 'stein planter', tag: 'Stein', cls: 'tall' },
+  { img: 'basseng', cap: 'Terrasse med skiferdekke', cat: 'hager stein', tag: 'Hage' },
+  { img: 'trapp-tre', cap: 'Trapp i tre og mur', cat: 'hager stein', tag: 'Mur' },
+  { img: 'lilla', cap: 'Sommerblomster i bed', cat: 'planter', tag: 'Beplantning', cls: 'tall' },
+  { img: 'benk-bed', cap: 'Bed med buet sittebenk', cat: 'uteomrader planter', tag: 'Uteområde' },
+  { img: 'trapp-granitt', cap: 'Granittrapp', cat: 'uteomrader stein', tag: 'Stein' },
+  { img: 'privat', cap: 'Hagebed med tredekke', cat: 'hager planter', tag: 'Hage' },
+  { img: 'pieris', cap: 'Beplantning med utsikt', cat: 'planter', tag: 'Beplantning' },
+  { img: 'skifer', cap: 'Legging av skiferheller', cat: 'hager stein', tag: 'Stein' },
+  { img: 'heller', cap: 'Heller og trappetrinn', cat: 'uteomrader stein', tag: 'Stein' },
+  { img: 'rosa', cap: 'Margeritter i bed', cat: 'planter', tag: 'Beplantning', cls: 'sq' },
+];
+
+const filters = [
+  ['alle', 'Alle'],
+  ['hager', 'Private hager'],
+  ['uteomrader', 'Uteområder'],
+  ['stein', 'Stein og mur'],
+  ['planter', 'Beplantning'],
+];
+
+const logos = [
+  { src: '/logos/mester.png', alt: 'Mesterbrev' },
+  { src: '/logos/startbank.png', alt: 'StartBANK', wide: true },
+  { src: '/logos/laerling.png', alt: 'Godkjent lærebedrift' },
+  { src: '/logos/sentralt.png', alt: 'Sentralt godkjent' },
+  { src: '/logos/naml.png', alt: 'NAML', wide: true },
+  { src: '/logos/miljofyrtarn.png', alt: 'Miljøfyrtårn sertifisert' },
+];
+---
+<Layout>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" data-reveal>Anleggsgartner i Bergen og omegn · Siden 1938</p>
+        <h1 class="display" aria-label="Godt håndverk i fire generasjoner.">
+          {headline.map((w, i) => (
+            <><span class="split-word" aria-hidden="true"><span style={`--w:${i}`}>{w}</span></span>{' '}</>
+          ))}
+        </h1>
+        <p class="lead" data-reveal style="--d:450ms">
+          I fire generasjoner har Anleggsgartnermester Askeland preget private hager og utomhusanlegg i Bergen og omegn.
+        </p>
+        <div class="hero-actions" data-reveal style="--d:550ms">
+          <a href="#kontakt" class="btn btn-primary">
+            <span>Ta kontakt</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+          </a>
+          <a href="/om-oss" class="btn btn-ghost"><span>Vår historie</span></a>
+        </div>
+        <div class="hero-quick" data-reveal style="--d:650ms">
+          <a href={`tel:${contact.phoneIntl}`} class="link-u">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
+            {contact.phone}
+          </a>
+          <a href={`mailto:${contact.email}`} class="link-u">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6" /></svg>
+            {contact.email}
+          </a>
+        </div>
+      </div>
+
+      <figure class="hero-media" style="margin:0">
+        <div class="frame frame-hero" data-reveal-img style="--d:200ms">
+          <img
+            src="/img/hero.webp"
+            srcset="/img/hero-sm.webp 900w, /img/hero.webp 1800w"
+            sizes="(max-width: 1024px) 100vw, 58vw"
+            alt="Gangvei med granitt og glassrekkverk over Bergen"
+            width="1800" height="1350" fetchpriority="high" data-parallax="6"
+          />
+        </div>
+        <figcaption class="hero-caption">
+          <span>Utomhusanlegg · Bergen</span>
+          <span>Familiebedrift i 4. generasjon</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="container">
+      <div class="stats" data-stagger style="margin:clamp(48px,6vw,80px) 0 0">
+        <div class="stat"><span class="stat-num" data-count="1938" data-from="1900">1938</span><span class="stat-label">Ingvald Askeland starter for seg selv</span></div>
+        <div class="stat"><span class="stat-num" data-count="4">4</span><span class="stat-label">Generasjoner med godt håndverk</span></div>
+        <div class="stat"><span class="stat-num" data-count="17">17</span><span class="stat-label">Engasjerte ansatte og lærlinger</span></div>
+        <div class="stat"><span class="stat-num" data-count="2021" data-from="1990">2021</span><span class="stat-label">Sertifisert Miljøfyrtårn-bedrift</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" style="padding-top:clamp(40px,5vw,72px)" aria-labelledby="tjenester-title">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Våre tjenester</p>
+          <h2 id="tjenester-title" class="h2">Erfaring, kompetanse og utstyr</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:120ms">
+          Vi tar alle typer oppdrag innenfor anleggsgartnerfaget, og håndterer utomhusanlegg for næringsbygg, offentlig sektor og privathager.
+        </p>
+      </div>
+
+      <div class="services">
+        <a href="/tjenester#private-hager" class="service-card" data-reveal>
+          <div class="frame" data-reveal-img>
+            <img src="/img/privat.webp" srcset="/img/privat-sm.webp 900w, /img/privat.webp 1800w" sizes="(max-width:720px) 100vw, 50vw" alt="Privat hage med buet bed og tredekke" loading="lazy" width="1800" height="1350" />
+          </div>
+          <div class="service-body">
+            <span class="num">01</span>
+            <h3>Private hager</h3>
+            <span class="service-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>
+            <p>Fra valg av nye planter i bed og plantefelt, til planlegging og gjennomføring av større prosjekter på eiendommen.</p>
+            <ul class="tags">
+              <li class="tag">Grunnarbeider</li><li class="tag">Kanter og murer</li><li class="tag">Skifer, belegg, granitt</li><li class="tag">Plantefelt og plener</li>
+            </ul>
+          </div>
+        </a>
+
+        <a href="/tjenester#naeringseiendom" class="service-card" data-reveal style="--d:120ms">
+          <div class="frame" data-reveal-img style="--d:120ms">
+            <img src="/img/naering.webp" srcset="/img/naering-sm.webp 900w, /img/naering.webp 1800w" sizes="(max-width:720px) 100vw, 50vw" alt="Byrom med granittbenk og trær foran næringsbygg" loading="lazy" width="1800" height="1350" />
+          </div>
+          <div class="service-body">
+            <span class="num">02</span>
+            <h3>Næringseiendom</h3>
+            <span class="service-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>
+            <p>Komplette tjenester for eiendomsforvaltere, næringsbygg, borettslag og offentlige virksomheter – fra nye uteområder til drift og vedlikehold.</p>
+            <ul class="tags">
+              <li class="tag">Utomhusanlegg</li><li class="tag">Prosjektering</li><li class="tag">Drift og vedlikehold</li><li class="tag">Snørydding</li>
+            </ul>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGOS -->
+  <section class="logos" aria-label="Sertifiseringer og medlemskap">
+    <div class="container logos-inner">
+      <p class="logos-label">Sertifisert og godkjent</p>
+      <div class="marquee">
+        <div class="marquee-track">
+          {[...logos, ...logos].map((l, i) => (
+            <img src={l.src} alt={i < logos.length ? l.alt : ''} aria-hidden={i >= logos.length ? 'true' : undefined} class={l.wide ? 'wide' : ''} loading="lazy" />
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="section" aria-labelledby="historie-title">
+    <div class="container story-grid">
+      <figure class="story-media" style="margin:0">
+        <div class="frame" data-reveal-img>
+          <img src="/img/nina.webp" alt="Daglig leder Nina Eileen Askeland i arbeidsklær på brygge i Bergen" loading="lazy" width="1187" height="1523" data-parallax="5" />
+        </div>
+        <figcaption><strong>Nina Eileen Askeland</strong> · Daglig leder og anleggsgartnermester, oldebarn til Ingvald</figcaption>
+      </figure>
+
+      <div class="story-copy">
+        <p class="eyebrow" data-reveal>Vår historie</p>
+        <span class="big-year" data-reveal aria-hidden="true">1938</span>
+        <h2 id="historie-title" class="h2" data-reveal>Snart 90 år senere er fokuset fortsatt det samme</h2>
+        <p data-reveal>
+          Etter flere år i arbeid hos den bergenskjente anleggsgartneren Ingolf Eide, startet Ingvald Askeland for seg selv i 1938. Han ønsket å videreføre lidenskapen til anleggsgartnerfaget og fortsette å prege bybildet med godt håndverk og kvalitet i fokus.
+        </p>
+        <ul class="mini-timeline" data-stagger>
+          <li><strong>1938</strong>Ingvald Askeland etablerer bedriften</li>
+          <li><strong>4. generasjon</strong>Familiebedriften drives videre av Nina Eileen Askeland</li>
+          <li><strong>I dag</strong>Nyanlegg, drift og vedlikehold – utført i egen regi</li>
+        </ul>
+        <a href="/om-oss" class="link-arrow" data-reveal>
+          Les hele historien
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFERENCES -->
+  <section class="section bg-grey" aria-labelledby="ref-title">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:0">
+        <div data-reveal>
+          <p class="eyebrow">Referanser</p>
+          <h2 id="ref-title" class="h2">Inspirasjon fra våre prosjekter</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:120ms">
+          Fra små, skreddersydde hageprosjekter til store og komplekse utomhusanlegg – alltid med fokus på kvalitet, funksjonalitet og løsninger som varer.
+        </p>
+      </div>
+
+      <div class="filters" data-filters="#galleri" role="group" aria-label="Filtrer referanser" data-reveal style="margin-top:40px">
+        {filters.map(([k, v], i) => (<button type="button" data-filter={k} aria-pressed={i === 0 ? 'true' : 'false'}>{v}</button>))}
+      </div>
+
+      <div class="gallery" id="galleri" data-gallery>
+        {gallery.map((g) => (
+          <figure class={`g-item ${g.cls ?? ''}`} data-cat={g.cat} data-full={`/img/${g.img}.webp`} data-caption={g.cap} tabindex="0" role="button" aria-label={`Åpne bilde: ${g.cap}`} style="margin:0">
+            <div class="frame" data-reveal-img>
+              <img src={`/img/${g.img}-sm.webp`} alt={g.cap} loading="lazy" />
+            </div>
+            <figcaption><span>{g.cap}</span><span>{g.tag}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SUSTAINABILITY -->
+  <section class="section dark" aria-labelledby="miljo-title">
+    <div class="container sus-grid">
+      <div>
+        <p class="eyebrow" data-reveal>Sertifisert virksomhet</p>
+        <h2 id="miljo-title" class="h2" data-reveal>Med hjerte for naturen</h2>
+        <blockquote class="quote" data-reveal style="margin-inline:0">
+          «Vi er heldige som får lov å operere i en bransje der fokus på miljø og bærekraft alltid har hatt høy prioritet.»
+        </blockquote>
+        <div class="quote-by" data-reveal>
+          <img src="/img/nina-sm.webp" alt="" loading="lazy" width="56" height="56" />
+          <span><strong>Nina Askeland</strong>Daglig leder</span>
+        </div>
+        <div class="cert" data-reveal>
+          <img src="/logos/miljofyrtarn.png" alt="Miljøfyrtårn" width="64" height="71" loading="lazy" />
+          <p><strong>Miljøfyrtårn-bedrift siden 2021, resertifisert i 2024.</strong><br />Kvalitet er et viktig fundament i vår virksomhet, også når det gjelder jobben vi gjør innen miljø og bærekraft.</p>
+        </div>
+        <a href="/om-oss#baerekraft" class="btn btn-light" style="margin-top:40px" data-reveal>
+          <span>Bærekraft i praksis</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+        </a>
+      </div>
+      <div class="sus-media">
+        <div class="frame" data-reveal-img><img src="/img/eng2-sm.webp" alt="Blomstereng med stedegne planter" loading="lazy" data-parallax="5" /></div>
+        <div class="frame" data-reveal-img style="--d:150ms"><img src="/img/eng-sm.webp" alt="Blomstereng i blomst ved sjøen" loading="lazy" /></div>
+        <div class="frame" data-reveal-img style="--d:300ms"><img src="/img/margeritt-sm.webp" alt="Hvite margeritter" loading="lazy" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" aria-labelledby="prosess-title">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Slik hjelper vi deg</p>
+          <h2 id="prosess-title" class="h2">Uteområder som tåler vestlandsk klima</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:120ms">
+          Vi bygger uteområder som er funksjonelle med tanke på drift og vedlikehold i mange år fremover. Prosjektene planlegges og koordineres fra start til slutt.
+        </p>
+      </div>
+      <ol class="steps" data-reveal style="padding:0;margin:0">
+        <li class="step"><h3>Ta kontakt</h3><p>Send oss en henvendelse via kontaktskjema, e-post eller telefon.</p></li>
+        <li class="step"><h3>Skreddersydd tilbakemelding</h3><p>Sammen med deg finner vi gode løsninger og kommer med idéer.</p></li>
+        <li class="step"><h3>Gjennomføring</h3><p>Arbeidene utføres i egen regi, i henhold til avtalt tid, kvalitet og budsjett.</p></li>
+        <li class="step"><h3>Drift og vedlikehold</h3><p>Fleksible avtaler som tilpasses uteområdets behov gjennom året.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <Contact />
+</Layout>

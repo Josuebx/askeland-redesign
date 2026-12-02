@@ -1,0 +1,168 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Contact from '../components/Contact.astro';
+import { contact } from '../data/site.js';
+
+const works = ['Grunnarbeider', 'Overvann og sluk', 'Kanter og murer', 'Dekker av skifer, belegg, granitt', 'Plantefelt og plener'];
+
+const strengths = [
+  { icon: 'M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6', text: 'Vi samarbeider med solide, norske underleverandører for å sikre høy kvalitet i alle ledd.' },
+  { icon: 'M4 20 20 4M14 4h6v6M4 10V4h6', text: 'Ved behov utformer vi arkitekttegnede prosjekter som kombinerer funksjonalitet, estetikk og bærekraft.' },
+  { icon: 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z', text: 'Vi sørger for tett prosjektkontroll, slik at arbeidene utføres i henhold til avtalt tid, kvalitet og budsjett.' },
+  { icon: 'M16 19v-1a4 4 0 0 0-8 0v1M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM20 19v-1a3 3 0 0 0-2-2.8M17 5.2a3 3 0 0 1 0 5.6', text: 'Våre medarbeidere har lang erfaring med prosjektering, gjennomføring og oppfølging.' },
+];
+
+const tasks = ['Plenklipping', 'Stell av grøntarealer', 'Beskjæring', 'Snørydding', 'Strøing'];
+
+const naeringGallery = [
+  { img: 'plass', cap: 'Uteområde med beplantning' },
+  { img: 'skolegard', cap: 'Mur og sittebenk' },
+  { img: 'plen-sykkel', cap: 'Plen og sykkelparkering' },
+  { img: 'havn', cap: 'Kaiområde og trapper' },
+];
+---
+<Layout title="Tjenester | Anleggsgartnermester Askeland" description="Private hager, næringseiendom, drift og vedlikehold. Anleggsgartnermester Askeland AS har erfaring, kompetanse og utstyr til alle typer oppdrag innenfor anleggsgartnerfaget.">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="Brødsmuler" data-reveal><a href="/">Hjem</a><span aria-hidden="true">/</span><span>Tjenester</span></nav>
+      <div class="page-hero-grid">
+        <h1 class="display" aria-label="Våre tjenester">
+          <span class="split-word" aria-hidden="true"><span style="--w:0">Våre</span></span>
+          <span class="split-word" aria-hidden="true"><span style="--w:1">tjenester</span></span>
+        </h1>
+        <p class="lead" data-reveal style="--d:300ms">
+          Anleggsgartnermester Askeland AS har erfaring, kompetanse og utstyr til å ta alle typer oppdrag innenfor anleggsgartnerfaget – for næringsbygg, offentlig sektor og privathager.
+        </p>
+      </div>
+    </div>
+    <div class="container" style="margin-top:clamp(40px,5vw,64px)">
+      <div class="frame wide-media" data-reveal-img style="--d:200ms">
+        <img src="/img/trapp-granitt.webp" srcset="/img/trapp-granitt-sm.webp 900w, /img/trapp-granitt.webp 1800w" sizes="100vw" alt="Bred granittrapp i uteområde" width="1800" height="1350" fetchpriority="high" data-parallax="8" />
+      </div>
+    </div>
+  </section>
+
+  <nav class="subnav" aria-label="Innhold på siden" data-spy>
+    <div class="container">
+      <ul>
+        <li><a href="#private-hager">01 · Private hager</a></li>
+        <li><a href="#naeringseiendom">02 · Næringseiendom</a></li>
+        <li><a href="#drift">03 · Drift og vedlikehold</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- PRIVATE HAGER -->
+  <section class="section" id="private-hager" aria-labelledby="privat-title">
+    <div class="container two-col">
+      <div class="sticky-col">
+        <p class="eyebrow" data-reveal>01 · Private hager</p>
+        <h2 id="privat-title" class="h2" data-reveal>Et uteområde som er hyggelig å bruke</h2>
+        <p class="lead" data-reveal style="margin-top:24px">
+          Vi hjelper deg med det meste innen utomhusarbeid i private hager – fra valg av nye planter i bed og plantefelt, til planlegging og gjennomføring av større prosjekter på eiendommen.
+        </p>
+        <p data-reveal>Sammen med deg finner vi gode løsninger og kommer med idéer som bidrar til et uteområde som både er funksjonelt, lett å vedlikeholde og hyggelig å bruke.</p>
+
+        <p class="eyebrow" style="margin-top:40px;margin-bottom:0" data-reveal>Eksempler på arbeider</p>
+        <ul class="work-list" data-stagger>
+          {works.map((w, i) => (
+            <li><span>0{i + 1}</span><span>{w}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></li>
+          ))}
+        </ul>
+        <div style="margin-top:40px" data-reveal>
+          <a href="#kontakt" class="btn btn-primary"><span>Ønsker du hjelp av oss?</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a>
+        </div>
+      </div>
+
+      <div class="media-stack" data-gallery>
+        <figure class="frame full" data-reveal-img data-full="/img/privat.webp" data-caption="Hagebed med tredekke" style="margin:0;cursor:zoom-in" tabindex="0" role="button" aria-label="Åpne bilde: Hagebed med tredekke">
+          <img src="/img/privat-sm.webp" srcset="/img/privat-sm.webp 900w, /img/privat.webp 1800w" sizes="(max-width:1024px) 100vw, 50vw" alt="Hagebed med tredekke" loading="lazy" />
+        </figure>
+        <figure class="frame" data-reveal-img data-full="/img/bed-kant.webp" data-caption="Kantstein og plantefelt" style="margin:0;cursor:zoom-in" tabindex="0" role="button" aria-label="Åpne bilde: Kantstein og plantefelt">
+          <img src="/img/bed-kant-sm.webp" alt="Kantstein og plantefelt" loading="lazy" />
+        </figure>
+        <figure class="frame" data-reveal-img style="--d:120ms;margin:0;cursor:zoom-in" data-full="/img/kant.webp" data-caption="Kanter og dekker" tabindex="0" role="button" aria-label="Åpne bilde: Kanter og dekker">
+          <img src="/img/kant-sm.webp" alt="Kanter og dekker" loading="lazy" />
+        </figure>
+        <figure class="frame full" data-reveal-img data-full="/img/basseng.webp" data-caption="Terrasse med skiferdekke" style="margin:0;cursor:zoom-in" tabindex="0" role="button" aria-label="Åpne bilde: Terrasse med skiferdekke">
+          <img src="/img/basseng-sm.webp" srcset="/img/basseng-sm.webp 900w, /img/basseng.webp 1800w" sizes="(max-width:1024px) 100vw, 50vw" alt="Terrasse med skiferdekke" loading="lazy" />
+        </figure>
+        <figure class="frame" data-reveal-img data-full="/img/trapp-tre.webp" data-caption="Trapp i tre og mur" style="margin:0;cursor:zoom-in" tabindex="0" role="button" aria-label="Åpne bilde: Trapp i tre og mur">
+          <img src="/img/trapp-tre-sm.webp" alt="Trapp i tre og mur" loading="lazy" />
+        </figure>
+        <figure class="frame" data-reveal-img style="--d:120ms;margin:0;cursor:zoom-in" data-full="/img/lilla.webp" data-caption="Sommerblomster i bed" tabindex="0" role="button" aria-label="Åpne bilde: Sommerblomster i bed">
+          <img src="/img/lilla-sm.webp" alt="Sommerblomster i bed" loading="lazy" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- NÆRINGSEIENDOM -->
+  <section class="section bg-grey" id="naeringseiendom" aria-labelledby="naering-title">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">02 · Næringseiendom, drift og vedlikehold</p>
+          <h2 id="naering-title" class="h2">Næringseiendom og offentlig sektor</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:120ms">
+          Vi bistår eiendomsforvaltere, næringsbygg, borettslag, offentlige virksomheter og private kunder med alt fra etablering av nye uteområder til drift og vedlikehold.
+        </p>
+      </div>
+
+      <div class="two-col" style="align-items:center">
+        <div class="frame" style="aspect-ratio:4/5" data-reveal-img>
+          <img src="/img/naering.webp" srcset="/img/naering-sm.webp 900w, /img/naering.webp 1800w" sizes="(max-width:1024px) 100vw, 45vw" alt="Byrom med granittbenk og trær" loading="lazy" data-parallax="6" />
+        </div>
+        <div>
+          <p class="eyebrow" data-reveal>Våre styrker</p>
+          <h3 class="h3" data-reveal>Små og store prosjekter med moderne utstyr</h3>
+          <div class="strengths" data-stagger>
+            {strengths.map((s) => (
+              <div class="strength">
+                <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={s.icon} /></svg></span>
+                <p>{s.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-4" data-gallery style="margin-top:clamp(48px,6vw,80px)">
+        {naeringGallery.map((g, i) => (
+          <figure class="g-item" data-cat="x" data-full={`/img/${g.img}.webp`} data-caption={g.cap} tabindex="0" role="button" aria-label={`Åpne bilde: ${g.cap}`}>
+            <div class="frame" style={`--d:${i * 100}ms`} data-reveal-img>
+              <img src={`/img/${g.img}-sm.webp`} alt={g.cap} loading="lazy" />
+            </div>
+            <figcaption><span>{g.cap}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- DRIFT -->
+  <section class="section dark" id="drift" aria-labelledby="drift-title">
+    <div class="container drift-grid">
+      <div>
+        <p class="eyebrow" data-reveal>03 · Drift og vedlikeholdsavtaler</p>
+        <h2 id="drift-title" class="h2" data-reveal>Et velstelt uteområde gir et profesjonelt førsteinntrykk</h2>
+        <p class="lead" data-reveal style="color:rgba(255,255,255,.82);margin-top:24px">
+          Vi tilbyr fleksible drifts- og vedlikeholdsavtaler som tilpasses eiendommens behov gjennom året.
+        </p>
+        <ul class="task-chips" data-stagger>
+          {tasks.map((t) => <li>{t}</li>)}
+        </ul>
+        <div class="cta-actions" data-reveal>
+          <a href="#kontakt" class="btn btn-light"><span>Ta kontakt for en uforpliktende prat</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a>
+        </div>
+        <p data-reveal style="margin-top:20px">Telefon: <a href={`tel:${contact.phoneIntl}`} class="link-u" style="color:#fff">{contact.phone}</a></p>
+      </div>
+      <div class="frame" style="aspect-ratio:4/5" data-reveal-img>
+        <img src="/img/hekk.webp" srcset="/img/hekk-sm.webp 900w, /img/hekk.webp 1800w" sizes="(max-width:1024px) 100vw, 45vw" alt="Stelt beplantning med hekk og singel" loading="lazy" data-parallax="6" />
+      </div>
+    </div>
+  </section>
+
+  <Contact />
+</Layout>

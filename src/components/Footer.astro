@@ -1,0 +1,50 @@
+---
+import { contact, nav } from '../data/site.js';
+const year = 2026;
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="/logos/logo.png" alt="Anleggsgartnermester Askeland AS" width="250" height="50" loading="lazy" />
+      <p>Godt håndverk i fire generasjoner. Private hager og utomhusanlegg i Bergen og omegn siden 1938.</p>
+      <div class="footer-cert">
+        <img src="/logos/miljofyrtarn.png" alt="Miljøfyrtårn sertifisert" width="54" height="60" loading="lazy" />
+        <span>Sertifisert<br />Miljøfyrtårn-bedrift</span>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h3 class="eyebrow">Meny</h3>
+      <ul>
+        {nav.map((item) => (
+          <li>{item.href ? <a href={item.href} class="link-u">{item.label}</a> : <span class="is-static">{item.label}</span>}</li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3 class="eyebrow">Kontakt</h3>
+      <ul>
+        <li><a href={`mailto:${contact.email}`} class="link-u">{contact.email}</a></li>
+        <li><a href={`tel:${contact.phoneIntl}`} class="link-u">{contact.phoneDisplay}</a></li>
+        <li>{contact.street},<br />{contact.city}</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3 class="eyebrow">Følg oss</h3>
+      <ul>
+        <li>
+          <a href={contact.facebook} class="social" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5Z" /></svg>
+            Facebook
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© Copyright {year} Anleggsgartnermester Askeland a.s</span>
+    <a href="#top" class="to-top link-u">Til toppen ↑</a>
+  </div>
+</footer>

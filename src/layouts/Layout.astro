@@ -1,0 +1,264 @@
+---
+import '@fontsource/barlow/300.css';
+import '@fontsource/barlow/400.css';
+import '@fontsource/barlow/500.css';
+import '@fontsource/barlow/600.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const {
+  title = 'Anleggsgartner | Anleggsgartnermester Askeland | Vestland',
+  description = 'I fire generasjoner har Anleggsgartnermester Askeland preget private hager og utomhusanlegg i Bergen og omegn.',
+} = Astro.props;
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<!doctype html>
+<html lang="nb">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/png" href="/logos/leaf.png" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/img/hero.webp" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Hopp til innhold</a>
+    <Header current={current} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <div class="lightbox" data-lightbox hidden role="dialog" aria-modal="true" aria-label="Bildevisning">
+      <button class="lb-close" type="button" aria-label="Lukk" data-lb-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+      <button class="lb-nav lb-prev" type="button" aria-label="Forrige bilde" data-lb-prev>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <figure class="lb-figure">
+        <img alt="" data-lb-img />
+        <figcaption data-lb-cap></figcaption>
+      </figure>
+      <button class="lb-nav lb-next" type="button" aria-label="Neste bilde" data-lb-next>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+
+    <script>
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      requestAnimationFrame(() => document.body.classList.add('is-ready'));
+
+      /* Header: solid on scroll, hide on scroll down, show on scroll up */
+      const header = document.querySelector('[data-header]');
+      let lastY = window.scrollY;
+      const onScroll = () => {
+        const y = window.scrollY;
+        header.classList.toggle('is-scrolled', y > 12);
+        const menuOpen = document.body.classList.contains('menu-open');
+        if (!menuOpen && y > 400 && y > lastY + 4) header.classList.add('is-hidden');
+        else if (y < lastY - 4 || y < 400) header.classList.remove('is-hidden');
+        lastY = y;
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      /* Desktop dropdowns: keyboard + touch support */
+      document.querySelectorAll('.nav-item.has-sub').forEach((item) => {
+        const trigger = item.querySelector('.nav-link');
+        item.addEventListener('mouseenter', () => item.classList.add('is-open'));
+        item.addEventListener('mouseleave', () => item.classList.remove('is-open'));
+        item.addEventListener('focusin', () => item.classList.add('is-open'));
+        item.addEventListener('focusout', (e) => {
+          if (!item.contains(e.relatedTarget)) item.classList.remove('is-open');
+        });
+        trigger.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') { item.classList.remove('is-open'); trigger.blur(); }
+        });
+      });
+
+      /* Mobile menu */
+      const burger = document.querySelector('[data-burger]');
+      const mm = document.querySelector('[data-mobile-menu]');
+      const setMenu = (open) => {
+        burger.setAttribute('aria-expanded', String(open));
+        burger.setAttribute('aria-label', open ? 'Lukk meny' : 'Åpne meny');
+        document.body.classList.toggle('menu-open', open);
+        if (open) { mm.hidden = false; requestAnimationFrame(() => mm.classList.add('is-open')); }
+        else { mm.classList.remove('is-open'); setTimeout(() => { if (!mm.classList.contains('is-open')) mm.hidden = true; }, 400); }
+      };
+      burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+      mm.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+      mm.querySelectorAll('[data-m-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const li = btn.closest('.m-item');
+          const open = !li.classList.contains('is-open');
+          li.classList.toggle('is-open', open);
+          btn.setAttribute('aria-expanded', String(open));
+        });
+      });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) setMenu(false); });
+
+      /* Reveal on scroll */
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      document.querySelectorAll('[data-reveal], [data-stagger]').forEach((el) => io.observe(el));
+
+      /* Clip-path image reveal: observe the (unclipped) parent, since a fully clipped
+         element never reports as intersecting */
+      const imgMap = new Map();
+      const iio = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          (imgMap.get(en.target) || []).forEach((el) => el.classList.add('is-in'));
+          iio.unobserve(en.target);
+        });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
+      document.querySelectorAll('[data-reveal-img]').forEach((el) => {
+        const parent = el.parentElement;
+        if (!imgMap.has(parent)) { imgMap.set(parent, []); iio.observe(parent); }
+        imgMap.get(parent).push(el);
+      });
+
+      /* Count-up numbers */
+      const cio = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          const el = en.target; cio.unobserve(el);
+          const to = Number(el.dataset.count); const from = Number(el.dataset.from || 0);
+          if (reduce) { el.textContent = to; return; }
+          const dur = 1400; const t0 = performance.now();
+          const tick = (t) => {
+            const p = Math.min(1, (t - t0) / dur); const e = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(from + (to - from) * e);
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      }, { threshold: 0.6 });
+      document.querySelectorAll('[data-count]').forEach((el) => cio.observe(el));
+
+      /* Subtle parallax for images inside their frames (no overlays) */
+      const px = [...document.querySelectorAll('[data-parallax]')];
+      if (px.length && !reduce) {
+        let ticking = false;
+        const update = () => {
+          const vh = window.innerHeight;
+          px.forEach((el) => {
+            const r = el.parentElement.getBoundingClientRect();
+            if (r.bottom < 0 || r.top > vh) return;
+            const p = (r.top + r.height / 2 - vh / 2) / vh;
+            const amt = Number(el.dataset.parallax || 8);
+            el.style.transform = `translate3d(0, ${(-p * amt).toFixed(2)}%, 0) scale(1.12)`;
+          });
+          ticking = false;
+        };
+        window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(update); ticking = true; } }, { passive: true });
+        update();
+      }
+
+      /* Gallery filters */
+      document.querySelectorAll('[data-filters]').forEach((bar) => {
+        const grid = document.querySelector(bar.dataset.filters);
+        bar.querySelectorAll('button').forEach((b) => {
+          b.addEventListener('click', () => {
+            bar.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+            const f = b.dataset.filter;
+            grid.querySelectorAll('[data-cat]').forEach((it) => {
+              const show = f === 'alle' || it.dataset.cat.split(' ').includes(f);
+              it.classList.toggle('is-hidden', !show);
+            });
+          });
+        });
+      });
+
+      /* Lightbox */
+      const lb = document.querySelector('[data-lightbox]');
+      const lbImg = lb.querySelector('[data-lb-img]');
+      const lbCap = lb.querySelector('[data-lb-cap]');
+      let items = []; let idx = 0; let lastFocus = null;
+      const show = (i) => {
+        idx = (i + items.length) % items.length;
+        const it = items[idx];
+        lbImg.src = it.dataset.full; lbImg.alt = it.querySelector('img').alt;
+        lbCap.textContent = it.dataset.caption || '';
+      };
+      const openLb = (el) => {
+        const group = el.closest('[data-gallery]');
+        items = [...group.querySelectorAll('[data-full]')].filter((x) => !x.closest('.is-hidden'));
+        lastFocus = el; show(items.indexOf(el));
+        lb.hidden = false; requestAnimationFrame(() => lb.classList.add('is-open'));
+        document.body.classList.add('lb-open');
+        lb.querySelector('[data-lb-close]').focus();
+      };
+      const closeLb = () => {
+        lb.classList.remove('is-open'); document.body.classList.remove('lb-open');
+        setTimeout(() => { lb.hidden = true; }, 300); lastFocus && lastFocus.focus();
+      };
+      document.querySelectorAll('[data-full]').forEach((el) => {
+        el.addEventListener('click', () => openLb(el));
+        el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(el); } });
+      });
+      lb.querySelector('[data-lb-close]').addEventListener('click', closeLb);
+      lb.querySelector('[data-lb-prev]').addEventListener('click', () => show(idx - 1));
+      lb.querySelector('[data-lb-next]').addEventListener('click', () => show(idx + 1));
+      lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', (e) => {
+        if (lb.hidden) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft') show(idx - 1);
+        if (e.key === 'ArrowRight') show(idx + 1);
+      });
+
+      /* Scroll-spy for in-page sub navigation */
+      const spy = document.querySelector('[data-spy]');
+      if (spy) {
+        const links = [...spy.querySelectorAll('a')];
+        const secs = links.map((a) => document.querySelector(a.getAttribute('href').replace(/^.*#/, '#'))).filter(Boolean);
+        const sio = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              links.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href').endsWith('#' + en.target.id)));
+            }
+          });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        secs.forEach((s) => sio.observe(s));
+      }
+
+      /* Timeline progress line */
+      const tl = document.querySelector('[data-timeline]');
+      if (tl) {
+        const bar = tl.querySelector('.tl-progress');
+        const upd = () => {
+          const r = tl.getBoundingClientRect(); const vh = window.innerHeight;
+          const p = Math.min(1, Math.max(0, (vh * 0.6 - r.top) / r.height));
+          bar.style.transform = `scaleY(${p})`;
+        };
+        window.addEventListener('scroll', upd, { passive: true }); upd();
+      }
+
+      /* Demo form (no backend in the prototype) */
+      document.querySelectorAll('[data-form]').forEach((form) => {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const status = form.querySelector('[data-form-status]');
+          const req = [...form.querySelectorAll('[required]')];
+          const bad = req.filter((f) => !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value)));
+          req.forEach((f) => f.closest('.field').classList.toggle('is-invalid', bad.includes(f)));
+          if (bad.length) { status.textContent = 'Fyll inn navn og en gyldig e-postadresse.'; status.className = 'form-status is-error'; bad[0].focus(); return; }
+          status.textContent = 'Takk! Vi tar kontakt med deg så snart vi kan.';
+          status.className = 'form-status is-ok';
+          form.reset();
+        });
+      });
+    </script>
+  </body>
+</html>

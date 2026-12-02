@@ -1,0 +1,182 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Contact from '../components/Contact.astro';
+import { contact } from '../data/site.js';
+
+const timeline = [
+  { year: 'Før 1938', title: 'Læretiden hos Ingolf Eide', text: 'Ingvald Askeland jobber i flere år hos den bergenskjente anleggsgartneren Ingolf Eide.' },
+  { year: '1938', title: 'Ingvald starter for seg selv', text: 'Han ønsket å videreføre lidenskapen til anleggsgartnerfaget og fortsette å prege bybildet med godt håndverk og kvalitet i fokus.' },
+  { year: '4. gen.', title: 'Familiebedriften føres videre', text: 'Bedriften drives i dag av Nina Eileen Askeland, oldebarn til Ingvald. Arbeidsområdet omfatter utenomhusarbeider, nyanlegg, drift og vedlikehold som utføres i egen regi.' },
+  { year: '2021', title: 'Sertifisert Miljøfyrtårn-bedrift', text: 'Kvalitet er et viktig fundament i vår virksomhet, også når det gjelder jobben vi gjør innen miljø og bærekraft.' },
+  { year: '2024', title: 'Resertifisert', text: 'Vi skal være nysgjerrige og opparbeide oss kontinuerlig kunnskap om klimaavtrykk innenfor vår bransje.' },
+  { year: 'I dag', title: 'Snart 90 år – samme fokus', text: 'Vi håndterer utomhusanlegg for næringsbygg, offentlig sektor og privathager.' },
+];
+
+const roles = [
+  ['Restaurere vegetasjon og habitater', 'med stedegne planter som styrker naturmangfoldet.'],
+  ['Utforme bærekraftige grøntområder', 'som ivaretar både estetikk og økologiske funksjoner.'],
+  ['Gjennomføre naturbaserte løsninger', 'som regnbed, grønne tak og blågrønne strukturer for bedre overvannshåndtering.'],
+  ['Vedlikeholde grøntanlegg langsiktig', 'slik at naturverdiene bevares over tid.'],
+  ['Rådgive byggherrer og eiendomsforvaltere', 'om tiltak som gir positive ringvirkninger for natur og nærmiljø.'],
+];
+
+const logos = [
+  { src: '/logos/mester.png', alt: 'Mesterbrev' },
+  { src: '/logos/startbank.png', alt: 'StartBANK' },
+  { src: '/logos/laerling.png', alt: 'Godkjent lærebedrift' },
+  { src: '/logos/sentralt.png', alt: 'Sentralt godkjent' },
+  { src: '/logos/naml.png', alt: 'NAML' },
+  { src: '/logos/miljofyrtarn.png', alt: 'Miljøfyrtårn sertifisert' },
+];
+---
+<Layout title="Om oss | Anleggsgartnermester Askeland" description="Familiebedrift i fire generasjoner siden 1938. 17 ansatte på Straume i Øygarden, Miljøfyrtårn-sertifisert.">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="Brødsmuler" data-reveal><a href="/">Hjem</a><span aria-hidden="true">/</span><span>Om oss</span></nav>
+      <div class="page-hero-grid">
+        <h1 class="display" aria-label="Hei! Vi er Askeland.">
+          <span class="split-word" aria-hidden="true"><span style="--w:0">Hei!</span></span>
+          <span class="split-word" aria-hidden="true"><span style="--w:1">Vi</span></span>
+          <span class="split-word" aria-hidden="true"><span style="--w:2">er</span></span>
+          <span class="split-word" aria-hidden="true"><span style="--w:3">Askeland.</span></span>
+        </h1>
+        <p class="lead" data-reveal style="--d:300ms">
+          Vi er et team på 17 engasjerte ansatte – en kombinasjon av anleggsgartnere, hjelpearbeidere og lærlinger – som sammen skaper et trivelig og kompetent arbeidsmiljø.
+        </p>
+      </div>
+    </div>
+    <div class="container" style="margin-top:clamp(40px,5vw,64px)">
+      <figure style="margin:0">
+        <div class="frame wide-media" data-reveal-img style="--d:200ms">
+          <img src="/img/team.webp" srcset="/img/team-sm.webp 900w, /img/team.webp 1800w" sizes="100vw" alt="Teamet til Askeland samlet i snølandskap" width="1800" height="1246" fetchpriority="high" data-parallax="8" />
+        </div>
+        <figcaption class="hero-caption"><span>Teamet</span><span>Kontor, lager og verksted på Straume i Øygarden</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <nav class="subnav" aria-label="Innhold på siden" data-spy>
+    <div class="container">
+      <ul>
+        <li><a href="#historie">01 · Vår historie</a></li>
+        <li><a href="#teamet">02 · Teamet</a></li>
+        <li><a href="#baerekraft">03 · Bærekraft</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HISTORY -->
+  <section class="section" id="historie" aria-labelledby="hist-title">
+    <div class="container two-col">
+      <div class="sticky-col">
+        <p class="eyebrow" data-reveal>01 · Vår historie</p>
+        <span class="big-year" data-reveal aria-hidden="true">1938</span>
+        <h2 id="hist-title" class="h2" data-reveal>Godt håndverk i fire generasjoner</h2>
+        <p class="lead" data-reveal style="margin-top:24px">
+          I fire generasjoner har Anleggsgartnermester Askeland AS preget private hager og utomhusanlegg i Bergen og omegn.
+        </p>
+      </div>
+      <div class="timeline" data-timeline style="margin-top:0">
+        <span class="tl-progress" aria-hidden="true"></span>
+        {timeline.map((t) => (
+          <div class="tl-item" data-reveal>
+            <div class="tl-year">{t.year}</div>
+            <div>
+              <h3>{t.title}</h3>
+              <p>{t.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section bg-grey" id="teamet" aria-labelledby="team-title">
+    <div class="container two-col" style="align-items:center">
+      <div>
+        <p class="eyebrow" data-reveal>02 · Teamet</p>
+        <h2 id="team-title" class="h2" data-reveal>Solid erfaring og bred bransjekunnskap</h2>
+        <p class="lead" data-reveal style="margin-top:24px">
+          Med solid erfaring og bred bransjekunnskap leverer vi alltid kvalitet i det vi gjør. Vårt kontor, lager og verksted holder til på Straume i Øygarden, hvor vi planlegger og koordinerer prosjektene våre fra start til slutt.
+        </p>
+        <div class="leader" data-reveal>
+          <div class="frame"><img src="/img/nina-sm.webp" alt="Nina Eileen Askeland" loading="lazy" /></div>
+          <div>
+            <span class="role">Daglig leder · Anleggsgartnermester</span>
+            <h3>Nina Eileen Askeland</h3>
+            <ul>
+              <li><a href={`mailto:${contact.email}`} class="link-u">{contact.email}</a></li>
+              <li><a href={`tel:${contact.phoneIntl}`} class="link-u">{contact.phoneDisplay}</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="media-stack">
+        <div class="frame full" data-reveal-img><img src="/img/skifer-sm.webp" alt="Anleggsgartnere legger skiferheller" loading="lazy" /></div>
+        <div class="frame" data-reveal-img><img src="/img/trillebaar-sm.webp" alt="Trillebår i hage om høsten" loading="lazy" /></div>
+        <div class="frame" data-reveal-img style="--d:120ms"><img src="/img/brygge-sm.webp" alt="Brygge med benker" loading="lazy" /></div>
+      </div>
+    </div>
+
+    <div class="container" style="margin-top:clamp(64px,8vw,110px)">
+      <p class="eyebrow" data-reveal>Sertifisert og godkjent</p>
+      <ul class="cert-logos" data-stagger>
+        {logos.map((l) => <li><img src={l.src} alt={l.alt} loading="lazy" /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- SUSTAINABILITY -->
+  <section class="section dark" id="baerekraft" aria-labelledby="sus-title">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">03 · Bærekraft</p>
+          <h2 id="sus-title" class="h2">Med hjerte for naturen</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:120ms;color:rgba(255,255,255,.82)">
+          Vi stiller oss bak prinsippene i Naturavtalen fra 2022 og ønsker å bidra til gjenoppretting og bevaring av vårt biologiske mangfold her på Vestlandet.
+        </p>
+      </div>
+
+      <div class="two-col">
+        <div class="sticky-col">
+          <div class="frame" style="aspect-ratio:4/5" data-reveal-img>
+            <img src="/img/eng2.webp" srcset="/img/eng2-sm.webp 900w, /img/eng2.webp 1800w" sizes="(max-width:1024px) 100vw, 45vw" alt="Blomstereng med stedegne planter ved sjøen" loading="lazy" data-parallax="6" />
+          </div>
+          <div class="big-stat" data-reveal>
+            <b><span data-count="30">30</span>%</b>
+            <span>av arealene med ødelagte økosystemer skal være under effektiv restaurering innen 2030, ifølge Naturavtalen.</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="h3" data-reveal style="color:#fff">Bærekraft i praksis</h3>
+          <p data-reveal style="margin-top:16px">
+            Det holder ikke lenger å bare verne den naturen vi har igjen – vi må aktivt bygge den opp igjen. Som anleggsgartnere har vi en nøkkelrolle i dette arbeidet. Vi kan bidra ved å:
+          </p>
+          <ul class="roles" data-stagger>
+            {roles.map(([t, d], i) => (
+              <li><span>0{i + 1}</span><div><strong>{t}</strong>{d}</div></li>
+            ))}
+          </ul>
+
+          <h3 class="h3" data-reveal style="color:#fff;margin-top:56px">Et av våre bærekraftsmål for 2026</h3>
+          <p data-reveal style="margin-top:16px">
+            Vi oppfordrer kunder og samarbeidspartnere på Vestlandet til å ta felles ansvar for å ta tilbake naturen i vårt område. Her spiller blomsterenger, etablert med pluggplanter, en sentral rolle.
+          </p>
+          <p data-reveal>
+            Vi benytter en engfrøblanding fra Utomhus Vest, som inneholder lokale populasjoner fra blant annet Øygarden, Bergen, Alver, Bjørnafjorden, tidligere Sund kommune, Voss, Vaksdal og Fjaler.
+          </p>
+          <div class="cert" data-reveal>
+            <img src="/logos/miljofyrtarn.png" alt="Miljøfyrtårn" width="64" height="71" loading="lazy" />
+            <p><strong>Anleggsgartnermester Askeland AS er sertifisert Miljøfyrtårn-bedrift.</strong><br />Har du miljøtips til vår bransje? Vi vil gjerne høre fra deg: <a href={`mailto:${contact.email}`} class="link-u" style="color:#fff">{contact.email}</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Contact />
+</Layout>
