@@ -32,23 +32,23 @@ const logos = [
 <Layout title="Om oss | Anleggsgartnermester Askeland" description="Familiebedrift i fire generasjoner siden 1938. 17 ansatte på Straume i Øygarden, Miljøfyrtårn-sertifisert.">
   <section class="page-hero">
     <div class="container">
-      <nav class="crumbs" aria-label="Brødsmuler" data-reveal><a href="/">Hjem</a><span aria-hidden="true">/</span><span>Om oss</span></nav>
+      <nav class="crumbs" aria-label="Brødsmuler"><a href="/">Hjem</a><span aria-hidden="true">/</span><span>Om oss</span></nav>
       <div class="page-hero-grid">
-        <h1 class="display" aria-label="Hei! Vi er Askeland.">
-          <span class="split-word" aria-hidden="true"><span style="--w:0">Hei!</span></span>
-          <span class="split-word" aria-hidden="true"><span style="--w:1">Vi</span></span>
-          <span class="split-word" aria-hidden="true"><span style="--w:2">er</span></span>
-          <span class="split-word" aria-hidden="true"><span style="--w:3">Askeland.</span></span>
+        <h1 class="display">
+          Hei!
+          Vi
+          er
+          Askeland.
         </h1>
-        <p class="lead" data-reveal style="--d:300ms">
+        <p class="lead">
           Vi er et team på 17 engasjerte ansatte – en kombinasjon av anleggsgartnere, hjelpearbeidere og lærlinger – som sammen skaper et trivelig og kompetent arbeidsmiljø.
         </p>
       </div>
     </div>
     <div class="container" style="margin-top:clamp(40px,5vw,64px)">
       <figure style="margin:0">
-        <div class="frame wide-media" data-reveal-img style="--d:200ms">
-          <img src="/img/team.webp" srcset="/img/team-sm.webp 900w, /img/team.webp 1800w" sizes="100vw" alt="Teamet til Askeland samlet i snølandskap" width="1800" height="1246" fetchpriority="high" data-parallax="8" />
+        <div class="frame wide-media">
+          <img src="/img/team.webp" srcset="/img/team-sm.webp 900w, /img/team.webp 1800w" sizes="100vw" alt="Teamet til Askeland samlet i snølandskap" width="1800" height="1246" fetchpriority="high" />
         </div>
         <figcaption class="hero-caption"><span>Teamet</span><span>Kontor, lager og verksted på Straume i Øygarden</span></figcaption>
       </figure>
@@ -69,17 +69,16 @@ const logos = [
   <section class="section" id="historie" aria-labelledby="hist-title">
     <div class="container two-col">
       <div class="sticky-col">
-        <p class="eyebrow" data-reveal>01 · Vår historie</p>
-        <span class="big-year" data-reveal aria-hidden="true">1938</span>
-        <h2 id="hist-title" class="h2" data-reveal>Godt håndverk i fire generasjoner</h2>
-        <p class="lead" data-reveal style="margin-top:24px">
+        <p class="eyebrow">01 · Vår historie</p>
+        <span class="big-year" aria-hidden="true">1938</span>
+        <h2 id="hist-title" class="h2">Godt håndverk i fire generasjoner</h2>
+        <p class="lead" style="margin-top:24px">
           I fire generasjoner har Anleggsgartnermester Askeland AS preget private hager og utomhusanlegg i Bergen og omegn.
         </p>
       </div>
-      <div class="timeline" data-timeline style="margin-top:0">
-        <span class="tl-progress" aria-hidden="true"></span>
-        {timeline.map((t) => (
-          <div class="tl-item" data-reveal>
+      <div class="timeline" style="margin-top:0">
+                {timeline.map((t) => (
+          <div class="tl-item">
             <div class="tl-year">{t.year}</div>
             <div>
               <h3>{t.title}</h3>
@@ -95,12 +94,12 @@ const logos = [
   <section class="section bg-grey" id="teamet" aria-labelledby="team-title">
     <div class="container two-col" style="align-items:center">
       <div>
-        <p class="eyebrow" data-reveal>02 · Teamet</p>
-        <h2 id="team-title" class="h2" data-reveal>Solid erfaring og bred bransjekunnskap</h2>
-        <p class="lead" data-reveal style="margin-top:24px">
+        <p class="eyebrow">02 · Teamet</p>
+        <h2 id="team-title" class="h2">Solid erfaring og bred bransjekunnskap</h2>
+        <p class="lead" style="margin-top:24px">
           Med solid erfaring og bred bransjekunnskap leverer vi alltid kvalitet i det vi gjør. Vårt kontor, lager og verksted holder til på Straume i Øygarden, hvor vi planlegger og koordinerer prosjektene våre fra start til slutt.
         </p>
-        <div class="leader" data-reveal>
+        <div class="leader">
           <div class="frame"><img src="/img/nina-sm.webp" alt="Nina Eileen Askeland" loading="lazy" /></div>
           <div>
             <span class="role">Daglig leder · Anleggsgartnermester</span>
@@ -113,15 +112,15 @@ const logos = [
         </div>
       </div>
       <div class="media-stack">
-        <div class="frame full" data-reveal-img><img src="/img/skifer-sm.webp" alt="Anleggsgartnere legger skiferheller" loading="lazy" /></div>
-        <div class="frame" data-reveal-img><img src="/img/trillebaar-sm.webp" alt="Trillebår i hage om høsten" loading="lazy" /></div>
-        <div class="frame" data-reveal-img style="--d:120ms"><img src="/img/brygge-sm.webp" alt="Brygge med benker" loading="lazy" /></div>
+        <div class="frame full"><img src="/img/skifer-sm.webp" alt="Anleggsgartnere legger skiferheller" loading="lazy" /></div>
+        <div class="frame"><img src="/img/trillebaar-sm.webp" alt="Trillebår i hage om høsten" loading="lazy" /></div>
+        <div class="frame"><img src="/img/brygge-sm.webp" alt="Brygge med benker" loading="lazy" /></div>
       </div>
     </div>
 
     <div class="container" style="margin-top:clamp(64px,8vw,110px)">
-      <p class="eyebrow" data-reveal>Sertifisert og godkjent</p>
-      <ul class="cert-logos" data-stagger>
+      <p class="eyebrow">Sertifisert og godkjent</p>
+      <ul class="cert-logos">
         {logos.map((l) => <li><img src={l.src} alt={l.alt} loading="lazy" /></li>)}
       </ul>
     </div>
@@ -131,45 +130,45 @@ const logos = [
   <section class="section dark" id="baerekraft" aria-labelledby="sus-title">
     <div class="container">
       <div class="section-head">
-        <div data-reveal>
+        <div>
           <p class="eyebrow">03 · Bærekraft</p>
           <h2 id="sus-title" class="h2">Med hjerte for naturen</h2>
         </div>
-        <p class="lead" data-reveal style="--d:120ms;color:rgba(255,255,255,.82)">
+        <p class="lead" style="color:rgba(255,255,255,.82)">
           Vi stiller oss bak prinsippene i Naturavtalen fra 2022 og ønsker å bidra til gjenoppretting og bevaring av vårt biologiske mangfold her på Vestlandet.
         </p>
       </div>
 
       <div class="two-col">
         <div class="sticky-col">
-          <div class="frame" style="aspect-ratio:4/5" data-reveal-img>
-            <img src="/img/eng2.webp" srcset="/img/eng2-sm.webp 900w, /img/eng2.webp 1800w" sizes="(max-width:1024px) 100vw, 45vw" alt="Blomstereng med stedegne planter ved sjøen" loading="lazy" data-parallax="6" />
+          <div class="frame" style="aspect-ratio:4/5">
+            <img src="/img/eng2.webp" srcset="/img/eng2-sm.webp 900w, /img/eng2.webp 1800w" sizes="(max-width:1024px) 100vw, 45vw" alt="Blomstereng med stedegne planter ved sjøen" loading="lazy" />
           </div>
-          <div class="big-stat" data-reveal>
-            <b><span data-count="30">30</span>%</b>
+          <div class="big-stat">
+            <b>30%</b>
             <span>av arealene med ødelagte økosystemer skal være under effektiv restaurering innen 2030, ifølge Naturavtalen.</span>
           </div>
         </div>
 
         <div>
-          <h3 class="h3" data-reveal style="color:#fff">Bærekraft i praksis</h3>
-          <p data-reveal style="margin-top:16px">
+          <h3 class="h3" style="color:#fff">Bærekraft i praksis</h3>
+          <p style="margin-top:16px">
             Det holder ikke lenger å bare verne den naturen vi har igjen – vi må aktivt bygge den opp igjen. Som anleggsgartnere har vi en nøkkelrolle i dette arbeidet. Vi kan bidra ved å:
           </p>
-          <ul class="roles" data-stagger>
+          <ul class="roles">
             {roles.map(([t, d], i) => (
               <li><span>0{i + 1}</span><div><strong>{t}</strong>{d}</div></li>
             ))}
           </ul>
 
-          <h3 class="h3" data-reveal style="color:#fff;margin-top:56px">Et av våre bærekraftsmål for 2026</h3>
-          <p data-reveal style="margin-top:16px">
+          <h3 class="h3" style="color:#fff;margin-top:56px">Et av våre bærekraftsmål for 2026</h3>
+          <p style="margin-top:16px">
             Vi oppfordrer kunder og samarbeidspartnere på Vestlandet til å ta felles ansvar for å ta tilbake naturen i vårt område. Her spiller blomsterenger, etablert med pluggplanter, en sentral rolle.
           </p>
-          <p data-reveal>
+          <p>
             Vi benytter en engfrøblanding fra Utomhus Vest, som inneholder lokale populasjoner fra blant annet Øygarden, Bergen, Alver, Bjørnafjorden, tidligere Sund kommune, Voss, Vaksdal og Fjaler.
           </p>
-          <div class="cert" data-reveal>
+          <div class="cert">
             <img src="/logos/miljofyrtarn.png" alt="Miljøfyrtårn" width="64" height="71" loading="lazy" />
             <p><strong>Anleggsgartnermester Askeland AS er sertifisert Miljøfyrtårn-bedrift.</strong><br />Har du miljøtips til vår bransje? Vi vil gjerne høre fra deg: <a href={`mailto:${contact.email}`} class="link-u" style="color:#fff">{contact.email}</a></p>
           </div>
