@@ -129,6 +129,22 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
         });
       }
 
+      /* Mobile hero carousel: progress bars follow the swipe */
+      const hm = document.querySelector('[data-hero-m-track]');
+      if (hm) {
+        const bars = [...document.querySelectorAll('.hero-m-progress span')];
+        const cards = [...hm.children];
+        const mio = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              const i = cards.indexOf(en.target);
+              bars.forEach((b, j) => b.classList.toggle('is-active', i === j));
+            }
+          });
+        }, { root: hm, threshold: 0.6 });
+        cards.forEach((c) => mio.observe(c));
+      }
+
       /* Gallery filters */
       document.querySelectorAll('[data-filters]').forEach((bar) => {
         const grid = document.querySelector(bar.dataset.filters);

@@ -10,6 +10,14 @@ const heroProjects = [
   { img: 'naering', title: 'Byrom og næringsbygg', place: 'Bergen sentrum', alt: 'Byrom med granittbenk og trær foran næringsbygg' },
 ];
 
+// Mobile-only hero carousel (photos first, captions below — never on top of the photo)
+const heroMobile = [
+  { img: 'hero', title: 'Utomhusanlegg', place: 'Bergen', alt: 'Gangvei med granitt og glassrekkverk over Bergen' },
+  { img: 'privat', title: 'Privat hage', place: 'Bergen og omegn', alt: 'Privat hage med buet bed og tredekke' },
+  { img: 'naering', title: 'Byrom og næringsbygg', place: 'Bergen sentrum', alt: 'Byrom med granittbenk og trær foran næringsbygg' },
+  { img: 'trapp-granitt', title: 'Granittrapp', place: 'Uteområde', alt: 'Bred granittrapp i uteområde' },
+];
+
 const gallery = [
   { img: 'mur-benk', cap: 'Natursteinsmur med benk', cat: 'uteomrader stein', tag: 'Uteområde' },
   { img: 'kant', cap: 'Kantstein og plantefelt', cat: 'stein planter', tag: 'Stein', cls: 'tall' },
@@ -45,6 +53,23 @@ const logos = [
 <Layout>
   <!-- HERO: editorial split, photo bleeds to the right edge, visitor-controlled project switcher -->
   <section class="hero2" data-hero data-places={JSON.stringify(heroProjects.map((p) => p.place))}>
+    <!-- Mobile-only hero carousel (hidden on desktop) -->
+    <div class="hero-m" data-hero-m>
+      <ul class="hero-m-track" data-hero-m-track aria-label="Utvalgte prosjekter">
+        {heroMobile.map((p, i) => (
+          <li class="hero-m-card">
+            <div class="hero-m-img">
+              <img src={`/img/${p.img}-sm.webp`} alt={p.alt} width="900" height="675" loading={i === 0 ? 'eager' : 'lazy'} />
+            </div>
+            <p class="hero-m-cap"><b>0{i + 1}</b><span>{p.title}</span><em>{p.place}</em></p>
+          </li>
+        ))}
+      </ul>
+      <div class="hero-m-progress" aria-hidden="true">
+        {heroMobile.map((_, i) => <span class={i === 0 ? 'is-active' : ''}></span>)}
+      </div>
+    </div>
+
     <div class="hero2-copy">
       <p class="eyebrow">Anleggsgartner i Bergen og omegn · Siden 1938</p>
       <h1 class="display hero2-title">Godt håndverk i fire generasjoner.</h1>
